@@ -1,0 +1,589 @@
+{
+  "schema_version": "1.0.0",
+  "package_name": "ubm-eeg-spatial-robustness-v0.1.0",
+  "generated_utc": "2026-12-29T03:59:33.717279+00:00",
+  "gpu_cu_used": 0.0,
+  "execution_environment": "local_cpu_only",
+  "license_separation": {
+    "custom_analysis_code_and_artifacts": "MIT",
+    "manuscript_and_figures": "CC BY-NC-ND 4.0",
+    "third_party_openneuro_ds004362_not_bundled": "CC0",
+    "third_party_physionet_eegmmidb_not_bundled": "ODC-By v1.0",
+    "third_party_ubm_source_code_not_bundled": "MIT",
+    "third_party_ubm_v0_1_weights_not_bundled": "CC BY-NC 4.0"
+  },
+  "protected_workspace_files": {
+    "paper/draft.md": {
+      "sha256": "1ec6bf5b202b578bd2a468633ff0152378f36b14e17bb7745395d79d6a082ac6",
+      "size_bytes": 95934,
+      "verified_unchanged": true
+    },
+    "paper/draft_biorxiv.pdf": {
+      "sha256": "03cd3b21d31327fcdf92d2959684c6084b5ec6fc1e705568c89aff55dee8372f",
+      "size_bytes": 5410318,
+      "verified_unchanged": true
+    },
+    "runs/cu_ledger.csv": {
+      "sha256": "985579dfb27cba0a435c5e0fdf2c43a2230bb66182e1093b5c7a08a690a126ad",
+      "size_bytes": 1749,
+      "verified_unchanged": true
+    },
+    "runs/cu_reservations.jsonl": {
+      "sha256": "3848d7f27008011f5a500ae731993d861b6c2c2a2cedd070660a9558727fb27c",
+      "size_bytes": 26722,
+      "verified_unchanged": true
+    },
+    "runs/p3_3_summary.json": {
+      "sha256": "28b1f3f6f4c6a501b00c79e702fdfebff3ff5dc032f8b896cff423fa4c9d3c10",
+      "size_bytes": 81218,
+      "verified_unchanged": true
+    },
+    "runs/p3_5_probing_ci.json": {
+      "sha256": "d6c0bc7b0409ff62114075ce39ff0fc3a774b0366784c8b35d4c1a2bd5c25a3a",
+      "size_bytes": 154582,
+      "verified_unchanged": true
+    },
+    "scripts/p3_5_sync_p3_3.py": {
+      "sha256": "b4a77162a9079b6809d99a8c13cfc56298cf0f549fb514081ecfa1fdb42fbb66",
+      "size_bytes": 55146,
+      "verified_unchanged": true
+    }
+  },
+  "audit_checks": {
+    "text_files_scanned_for_local_paths_and_secrets": 51,
+    "local_path_or_secret_hits": 0,
+    "pending_user_citation_hits_public_docs_manuscript_pdf_runs": 0,
+    "review_leak_hits_public_docs_manuscript": 0,
+    "sanitized_scripts_py_compile_passed": true
+  },
+  "sanitized_files": [
+    {
+      "path": "scripts/p3_1_calibrate_l4.py",
+      "original_workspace_sha256": "75a6f40a767a285eb7f922ad65977afa0fe0f71c7291b73a214ba1d85a26506b",
+      "exported_sha256": "d4638a7b425ca7917d6cb776c90f1dc8c830d03fc64576d0015cb6954d3a8932",
+      "reason": "Replaced machine-specific local absolute COLAB_BIN path with portable os.environ.get('COLAB_BIN', shutil.which('colab') or 'colab') in exported copy only."
+    },
+    {
+      "path": "scripts/p3_2_run_l4.py",
+      "original_workspace_sha256": "95dc2f25b1461b7bb63f2c25365f91d62d1fc130caee102c56ac4cc88c996209",
+      "exported_sha256": "4ef99534df280fabddd40a92f64dce70f52cd5785e0b39d6e3d5e40c3e4d9988",
+      "reason": "Replaced machine-specific local absolute COLAB_BIN path with portable os.environ.get('COLAB_BIN', shutil.which('colab') or 'colab') in exported copy only."
+    }
+  ],
+  "counts": {
+    "included_files_total": 56,
+    "included_files_from_workspace": 46,
+    "included_files_generated": 10,
+    "included_by_category": {
+      "code": 19,
+      "config": 2,
+      "documentation": 1,
+      "figures": 4,
+      "governance_license": 3,
+      "integrity_manifest": 2,
+      "manuscript": 2,
+      "metadata": 4,
+      "provenance": 2,
+      "results_json": 7,
+      "tests": 10
+    },
+    "included_bytes_excluding_manifests": 7736244,
+    "excluded_files_total": 11678,
+    "excluded_bytes_total": 11648593859
+  },
+  "excluded_inventory": {
+    "excluded_files_total": 11678,
+    "excluded_bytes_total": 11648593859,
+    "excluded_by_category": {
+      "ephemeral_smoke_logs": {
+        "file_count": 6,
+        "total_bytes": 29332
+      },
+      "ephemeral_transfer_staging": {
+        "file_count": 117,
+        "total_bytes": 3505068371
+      },
+      "internal_reviews_literature_and_agent_docs": {
+        "file_count": 14,
+        "total_bytes": 351793
+      },
+      "large_ubm_embedding_caches": {
+        "file_count": 78,
+        "total_bytes": 4315128765
+      },
+      "local_path_private_balance_or_internal_queue_logs": {
+        "file_count": 5,
+        "total_bytes": 53358
+      },
+      "local_python_virtualenv": {
+        "file_count": 5980,
+        "total_bytes": 186309044
+      },
+      "macos_finder_metadata": {
+        "file_count": 1,
+        "total_bytes": 12292
+      },
+      "preprocessed_waveform_shards": {
+        "file_count": 319,
+        "total_bytes": 1697813962
+      },
+      "python_bytecode_cache": {
+        "file_count": 22,
+        "total_bytes": 593074
+      },
+      "raw_eeg_dataset_ds004362": {
+        "file_count": 5118,
+        "total_bytes": 1869562230
+      },
+      "superseded_drafts_and_internal_outlines": {
+        "file_count": 2,
+        "total_bytes": 78714
+      },
+      "third_party_pdfs_and_manual_queue": {
+        "file_count": 14,
+        "total_bytes": 73529630
+      },
+      "workspace_release_packager_tooling": {
+        "file_count": 2,
+        "total_bytes": 63294
+      }
+    },
+    "excluded_external_directories": [
+      "session_scratch_dir (<appDataDir>/brain/<conversation-id>/scratch/)"
+    ]
+  },
+  "included_files": [
+    {
+      "path": ".gitignore",
+      "category": "metadata",
+      "license": "MIT",
+      "size_bytes": 662,
+      "sha256": "df9c32a6720b3fdc7fd1f8ddfb4d263383cf2c16853ddec398838e92cf42d92b",
+      "source": "generated_for_release"
+    },
+    {
+      "path": ".zenodo.json",
+      "category": "metadata",
+      "license": "MIT",
+      "size_bytes": 4014,
+      "sha256": "b05ca78c91443f69156eae7a2887c78dacb3dae37f66d9f669187b5595e0d182",
+      "source": "generated_for_release"
+    },
+    {
+      "path": "CITATION.cff",
+      "category": "metadata",
+      "license": "MIT",
+      "size_bytes": 2730,
+      "sha256": "fb446089c6dc4ae5105ad3793f6c87dc439f56fdb0b9385635146df2b711b36e",
+      "source": "generated_for_release"
+    },
+    {
+      "path": "LICENSE",
+      "category": "governance_license",
+      "license": "MIT",
+      "size_bytes": 1949,
+      "sha256": "593525c071427828c7b107c7bd83a04ace6ef79f294920c05952a740158dfab8",
+      "source": "generated_for_release"
+    },
+    {
+      "path": "README.md",
+      "category": "documentation",
+      "license": "MIT",
+      "size_bytes": 8631,
+      "sha256": "449da2f0f63d841900c1ca295608c62fd20d1228e1f614e81ef39dfae1c28237",
+      "source": "generated_for_release"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.md",
+      "category": "governance_license",
+      "license": "MIT",
+      "size_bytes": 3241,
+      "sha256": "87db210b40ab98be4b7aa0a09d0cf9347f474f5b1079b54dc54cc9d27f3d16c4",
+      "source": "generated_for_release"
+    },
+    {
+      "path": "configs/channel_sets_manifest.json",
+      "category": "config",
+      "license": "MIT",
+      "size_bytes": 60364,
+      "sha256": "66ac4d11f06a4c5c76ea231ab45eec1b22dd2b793abd809c1e9e4c7bed543063",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "configs/exp_matrix.yaml",
+      "category": "config",
+      "license": "MIT",
+      "size_bytes": 23293,
+      "sha256": "c358dbce18b0e25c33cfcaf449c0abc774843b5fc8de687331320a24536ab1cc",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "paper/LICENSE_MANUSCRIPT.txt",
+      "category": "governance_license",
+      "license": "CC BY-NC-ND 4.0",
+      "size_bytes": 1612,
+      "sha256": "0a8eae3545a244dbcc549b321320d68dff90ad6a1500307adabc9bcae87fb477",
+      "source": "generated_for_release"
+    },
+    {
+      "path": "paper/biorxiv.css",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 20397,
+      "sha256": "ec9aa898c0ba9bf4ec44ccf9dc0594ab061527bf038b6418770fa683d1247a5e",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "paper/draft.md",
+      "category": "manuscript",
+      "license": "CC BY-NC-ND 4.0",
+      "size_bytes": 95934,
+      "sha256": "1ec6bf5b202b578bd2a468633ff0152378f36b14e17bb7745395d79d6a082ac6",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "paper/draft_biorxiv.pdf",
+      "category": "manuscript",
+      "license": "CC BY-NC-ND 4.0",
+      "size_bytes": 5410318,
+      "sha256": "03cd3b21d31327fcdf92d2959684c6084b5ec6fc1e705568c89aff55dee8372f",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "paper/figures/figure1.png",
+      "category": "figures",
+      "license": "CC BY-NC-ND 4.0",
+      "size_bytes": 479086,
+      "sha256": "a560db0679987f22d99e74022a8ce8bf7107cb12b801db390c77d64a983447ea",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "paper/figures/figure1.svg",
+      "category": "figures",
+      "license": "CC BY-NC-ND 4.0",
+      "size_bytes": 50293,
+      "sha256": "4fc4f384ef8afc9d39f361e0b18ab65cc2807f27274c0728deba0ed60a90e81f",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "paper/figures/figure2.png",
+      "category": "figures",
+      "license": "CC BY-NC-ND 4.0",
+      "size_bytes": 461218,
+      "sha256": "f06e6575cde861c7cda71e60d5ccab4d379943463eadab131db401f10cb9f004",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "paper/figures/figure2.svg",
+      "category": "figures",
+      "license": "CC BY-NC-ND 4.0",
+      "size_bytes": 64309,
+      "sha256": "7b5d93f721170de35cee501860e223f82ececfce2a87a86459af78bce82ba65f",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "requirements.txt",
+      "category": "metadata",
+      "license": "MIT",
+      "size_bytes": 494,
+      "sha256": "2c87f2b9c08195ad07900c193e4bbb20c902a2bdbf6cdeb10c849aaebf06e648",
+      "source": "generated_for_release"
+    },
+    {
+      "path": "runs/cu_ledger.csv",
+      "category": "provenance",
+      "license": "MIT",
+      "size_bytes": 1749,
+      "sha256": "985579dfb27cba0a435c5e0fdf2c43a2230bb66182e1093b5c7a08a690a126ad",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/cu_ledger_policy.json",
+      "category": "provenance",
+      "license": "MIT",
+      "size_bytes": 552,
+      "sha256": "1935dccabc51a09ddf573a44e9880e413147699cb42c888e1d5e429066a85ca3",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/p3_3_embeddings/warmup_parity.json",
+      "category": "results_json",
+      "license": "MIT",
+      "size_bytes": 814,
+      "sha256": "c60784512abbbecb0eb479f0006d9a21833b6e005815e4f5bbd0697b84642c5a",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/p3_3_summary.json",
+      "category": "results_json",
+      "license": "MIT",
+      "size_bytes": 81218,
+      "sha256": "28b1f3f6f4c6a501b00c79e702fdfebff3ff5dc032f8b896cff423fa4c9d3c10",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/p3_3_zero_cu_analysis/sync_provenance.json",
+      "category": "results_json",
+      "license": "MIT",
+      "size_bytes": 2484,
+      "sha256": "0d811d5239bddc78201cdf003e0902dd4330dffc059b075acd3742ca1a3640b6",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/p3_5_probing_ci.json",
+      "category": "results_json",
+      "license": "MIT",
+      "size_bytes": 154582,
+      "sha256": "d6c0bc7b0409ff62114075ce39ff0fc3a774b0366784c8b35d4c1a2bd5c25a3a",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/p5_b1_eog_baseline.json",
+      "category": "results_json",
+      "license": "MIT",
+      "size_bytes": 8166,
+      "sha256": "ef7178394010863f6a2507f44ad94db88da4fd741131ba802def35e75f249704",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/shards/shard_verification_318.json",
+      "category": "results_json",
+      "license": "MIT",
+      "size_bytes": 123235,
+      "sha256": "d48e64985196368b3a83be9aaf3f87be775e2a2e4cebb52c9ffa9ac066826999",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "runs/splits/subject_folds_seed42.json",
+      "category": "results_json",
+      "license": "MIT",
+      "size_bytes": 52159,
+      "sha256": "df39d6649d948b133127c2bcb4dfb8ce835b7ad1feebe8970cbe87309477d912",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/build_biorxiv_figures.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 46027,
+      "sha256": "2cef83f55ff964b4bf9eb2ca0cf937862ee2c8d68892b4ad24196e2b69266543",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/build_biorxiv_pdf.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 15748,
+      "sha256": "72268a6ddd9595c42a0e9858fee39bcdb306b4ccef3af7bbc0222510a2eaaf4b",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/build_p3_shards.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 13627,
+      "sha256": "3524b24b906d4db33003c17fa77861d115757c599f4930127c129243183764db",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/generate_p2_manifests.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 20882,
+      "sha256": "7c8e7b3528aaff4c6148ddd7e78bc1dfffd78f7f9cd02661c8f1bd6a5e87b955",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/p3_1_calibrate_l4.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 16846,
+      "sha256": "d4638a7b425ca7917d6cb776c90f1dc8c830d03fc64576d0015cb6954d3a8932",
+      "source": "workspace_sanitized_copy"
+    },
+    {
+      "path": "scripts/p3_2_run_l4.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 57461,
+      "sha256": "4ef99534df280fabddd40a92f64dce70f52cd5785e0b39d6e3d5e40c3e4d9988",
+      "source": "workspace_sanitized_copy"
+    },
+    {
+      "path": "scripts/p3_3_run_l4.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 54436,
+      "sha256": "21942f38d4bde7e628abecc91791d1275768fdf75bbe7c6b81598a94575cd6f4",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/p3_5_sync_p3_3.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 55146,
+      "sha256": "b4a77162a9079b6809d99a8c13cfc56298cf0f549fb514081ecfa1fdb42fbb66",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/p5_b1_eog_baseline.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 16427,
+      "sha256": "01882876fa9f1cfe2955381e7a6dbfd8d4ee8671dfb692aad5b39561abbb6134",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "scripts/run_tests.sh",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 961,
+      "sha256": "5ee4661f6674f76eeff16b6743b8c19aaeede2835c82b9fb01ba0dfa0ddea49c",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/__init__.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 58,
+      "sha256": "f842f82d46757acf635a293f7a514021c3bcbfe63ddf2a4e70ff97bb4fc818a2",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/config_loader.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 9730,
+      "sha256": "64555836ba87a21d2b1906a53ba7c63245e9e9733b38f1faac7960943d999648",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/data/__init__.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 2229,
+      "sha256": "a8f2ab1b55c6b6f0f2efdedd748ddb0defaf9a53f8d6e33a2c29990612f363e7",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/data/provenance_checker.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 27676,
+      "sha256": "b63a0f88eaee43d5e3fc6c87c7fc71b17a542956d0896717bff47326a765bd05",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/data/shard_builder.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 11815,
+      "sha256": "d8f91ed08529ab6f41b98d95b70a462257f871433a43b2c62352bf10951352c4",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/data/ubm_adapter.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 36159,
+      "sha256": "796b5a078e350e0d89ebfe2eed022f4d51db8bac27625aababef5638e04296c1",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/p3_runner_common.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 68006,
+      "sha256": "a1c8de05b43b199cf83cbc3c259af94fc4da790aaa0dd477466e65f3c2f8202d",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "src/smoke_test_l4.py",
+      "category": "code",
+      "license": "MIT",
+      "size_bytes": 28713,
+      "sha256": "3ed116eb6d097c450f21f9bc6a1a9bdf3ab890175547f73466eee172f92053af",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p1_pipeline.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 16249,
+      "sha256": "205c40c9f71b4c329fce75cb2b1e002af75442bc8264ac0c74e6e5494ae0005a",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p2_config.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 56658,
+      "sha256": "da8a7aa1071a04941b277aaa7161509ab8181621a6e33e498f24cac1bcd8fdcd",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p3_0_sharding.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 10239,
+      "sha256": "42a9e247b13988e288899b67632dc6b87b3b322a2b5ee7c9268097a40dba6dfc",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p3_1_calibration.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 9785,
+      "sha256": "fad415042a1246ae8ea431ae328cd18602466d6d6b15b56372a66e60ed28dae2",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p3_2_session_guards.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 11502,
+      "sha256": "f8928aadfe9389304d28e234fc42f47b8cc40b8b7fcbc1df55ec68dc94d3304f",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p3_2_transfer.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 3454,
+      "sha256": "5c861e4a73a9a6220ce0b328c5459e79532c9ed2ccf40003fa305990988d0abc",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p3_3_runner.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 5366,
+      "sha256": "7e3aec31bdb49816963ec0ef58f7dae000ba727fb298bdaf01e392e8cf74ddf7",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p3_5_sync_p3_3.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 8246,
+      "sha256": "5569841962f4a535e2c27234e92dea38f1c68978d62164a8a93faa66c6fef442",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p5_b1_eog_baseline.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 4541,
+      "sha256": "578fec503f29be4263e06bc2ed01348220a9a0a0b3f53b4c2a72aade01816b57",
+      "source": "workspace_byte_identical_copy"
+    },
+    {
+      "path": "tests/test_p5_biorxiv_pdf.py",
+      "category": "tests",
+      "license": "MIT",
+      "size_bytes": 14753,
+      "sha256": "3f74a7ac5266a4205031c28d62e29c2d1446b95e647847f40f7a0e15823da854",
+      "source": "workspace_byte_identical_copy"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "default_gpu": "L4",
+  "a100_policy": "Short profiling/verification runs only when L4 is a proven bottleneck.",
+  "hard_cap_cu": 16.0,
+  "stop_work_cu": 14.0,
+  "rules": {
+    "below_14_0": "Proceed with smoke-tested batched L4 runs.",
+    "at_or_above_14_0": "FREEZE new ablations; run only minimal reproduction and figures.",
+    "at_or_above_16_0": "HALT all GPU execution immediately and report to user."
+  },
+  "ledger_columns": [
+    "date",
+    "phase",
+    "gpu",
+    "minutes",
+    "est_cu",
+    "cumulative_cu",
+    "artifact_hash"
+  ]
+}

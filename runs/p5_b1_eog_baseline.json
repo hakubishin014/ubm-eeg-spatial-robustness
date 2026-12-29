@@ -1,0 +1,354 @@
+{
+  "generated_utc": "2026-12-28T23:31:01.313988+00:00",
+  "gpu_cu_used": 0.0,
+  "execution_environment": "local_cpu_only",
+  "python_version": "3.12.12",
+  "sklearn_version": "1.6.1",
+  "numpy_version": "1.26.4",
+  "n_subjects": 106,
+  "n_recordings": 318,
+  "n_windows": 4450,
+  "n_t1_windows": 2225,
+  "n_t2_windows": 2225,
+  "time_window_s": [
+    0.5,
+    4.0
+  ],
+  "patch_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cv_protocol": {
+    "folds_file": "runs/splits/subject_folds_seed42.json",
+    "outer_splits": 5,
+    "inner_splits": 4,
+    "solver": "lbfgs",
+    "c_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "probe_seed": 20260202,
+    "bootstrap_seed": 20260101,
+    "bootstrap_resamples": 1000
+  },
+  "ubm_64ch_sustained_reference": {
+    "native_ref_64ch": {
+      "ba_mean": 0.626516,
+      "ba_ci95": [
+        0.60894,
+        0.644431
+      ],
+      "auc_mean": 0.70076,
+      "auc_ci95": [
+        0.675378,
+        0.72569
+      ]
+    },
+    "post_dropout_car_k_64ch": {
+      "ba_mean": 0.623102,
+      "ba_ci95": [
+        0.607379,
+        0.640836
+      ],
+      "auc_mean": 0.701979,
+      "auc_ci95": [
+        0.681034,
+        0.724016
+      ]
+    }
+  },
+  "proxies": {
+    "ubm_f7_minus_f8_mean_1d": {
+      "description": "UBM-preprocessed (0.1-75 Hz) bipolar F7 - F8 mean over 0.5-4.0 s (1 feature)",
+      "n_features": 1,
+      "chosen_cs": [
+        0.001,
+        0.1,
+        0.1,
+        0.01,
+        10.0
+      ],
+      "ba_mean": 0.634164,
+      "ba_ci95": [
+        0.607137,
+        0.659322
+      ],
+      "auc_mean": 0.67279,
+      "auc_ci95": [
+        0.63596,
+        0.704365
+      ],
+      "pooled_ba": 0.634157,
+      "pred_t2_rate": 0.487865
+    },
+    "ubm_f7_minus_f8_patches_7d": {
+      "description": "UBM-preprocessed (0.1-75 Hz) bipolar F7 - F8 half-second patch means over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        1.0,
+        1.0,
+        10.0,
+        0.1,
+        10.0
+      ],
+      "ba_mean": 0.750741,
+      "ba_ci95": [
+        0.725809,
+        0.774403
+      ],
+      "auc_mean": 0.812416,
+      "auc_ci95": [
+        0.782179,
+        0.84063
+      ],
+      "pooled_ba": 0.750787,
+      "pred_t2_rate": 0.493933
+    },
+    "ubm_af7_minus_af8_mean_1d": {
+      "description": "UBM-preprocessed (0.1-75 Hz) bipolar AF7 - AF8 mean over 0.5-4.0 s (1 feature)",
+      "n_features": 1,
+      "chosen_cs": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "ba_mean": 0.553717,
+      "ba_ci95": [
+        0.530095,
+        0.575992
+      ],
+      "auc_mean": 0.569789,
+      "auc_ci95": [
+        0.537984,
+        0.598749
+      ],
+      "pooled_ba": 0.553708,
+      "pred_t2_rate": 0.495056
+    },
+    "ubm_af7_minus_af8_patches_7d": {
+      "description": "UBM-preprocessed (0.1-75 Hz) bipolar AF7 - AF8 half-second patch means over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        1.0,
+        10.0,
+        10.0,
+        1.0,
+        10.0
+      ],
+      "ba_mean": 0.693172,
+      "ba_ci95": [
+        0.664634,
+        0.720126
+      ],
+      "auc_mean": 0.750847,
+      "auc_ci95": [
+        0.718264,
+        0.782422
+      ],
+      "pooled_ba": 0.693258,
+      "pred_t2_rate": 0.507865
+    },
+    "ubm_fp1_minus_fp2_patches_7d": {
+      "description": "UBM-preprocessed (0.1-75 Hz) bipolar Fp1 - Fp2 half-second patch means over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        10.0,
+        0.01,
+        10.0,
+        1.0,
+        0.1
+      ],
+      "ba_mean": 0.622934,
+      "ba_ci95": [
+        0.601522,
+        0.643827
+      ],
+      "auc_mean": 0.663624,
+      "auc_ci95": [
+        0.633267,
+        0.692468
+      ],
+      "pooled_ba": 0.622921,
+      "pred_t2_rate": 0.501348
+    },
+    "ubm_heog_f7f8_af7af8_14d": {
+      "description": "UBM-preprocessed (0.1-75 Hz) combined F7 - F8 and AF7 - AF8 patch means over 0.5-4.0 s (14 features)",
+      "n_features": 14,
+      "chosen_cs": [
+        0.1,
+        10.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ba_mean": 0.750292,
+      "ba_ci95": [
+        0.720863,
+        0.777767
+      ],
+      "auc_mean": 0.811151,
+      "auc_ci95": [
+        0.778358,
+        0.840875
+      ],
+      "pooled_ba": 0.750337,
+      "pred_t2_rate": 0.497079
+    },
+    "slow_0p1_4hz_f7_minus_f8_patches_7d": {
+      "description": "Slow ocular/corneo-retinal band (0.1-4.0 Hz) bipolar F7 - F8 patch means over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        10.0,
+        0.1,
+        1.0,
+        10.0,
+        10.0
+      ],
+      "ba_mean": 0.749394,
+      "ba_ci95": [
+        0.723611,
+        0.773948
+      ],
+      "auc_mean": 0.811434,
+      "auc_ci95": [
+        0.78069,
+        0.840101
+      ],
+      "pooled_ba": 0.749438,
+      "pred_t2_rate": 0.493933
+    },
+    "slow_0p1_4hz_af7_minus_af8_patches_7d": {
+      "description": "Slow ocular/corneo-retinal band (0.1-4.0 Hz) bipolar AF7 - AF8 patch means over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        1.0,
+        0.1,
+        1.0,
+        1.0,
+        0.1
+      ],
+      "ba_mean": 0.692509,
+      "ba_ci95": [
+        0.662837,
+        0.719688
+      ],
+      "auc_mean": 0.752381,
+      "auc_ci95": [
+        0.719752,
+        0.784064
+      ],
+      "pooled_ba": 0.692584,
+      "pred_t2_rate": 0.513034
+    },
+    "slow_0p1_4hz_c3_minus_c4_patches_7d": {
+      "description": "Slow band (0.1-4.0 Hz) central bipolar C3 - C4 patch means over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        0.01,
+        0.01,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ba_mean": 0.696215,
+      "ba_ci95": [
+        0.671855,
+        0.716669
+      ],
+      "auc_mean": 0.758589,
+      "auc_ci95": [
+        0.730877,
+        0.782081
+      ],
+      "pooled_ba": 0.69618,
+      "pred_t2_rate": 0.498202
+    },
+    "mubeta_8_30hz_logpow_f7_minus_f8_7d": {
+      "description": "Sensorimotor mu/beta band (8.0-30.0 Hz) F7 vs F8 patch log-power asymmetry over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        0.01,
+        0.001,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "ba_mean": 0.552561,
+      "ba_ci95": [
+        0.534367,
+        0.570317
+      ],
+      "auc_mean": 0.565775,
+      "auc_ci95": [
+        0.542184,
+        0.587206
+      ],
+      "pooled_ba": 0.552584,
+      "pred_t2_rate": 0.501573
+    },
+    "mubeta_8_30hz_logpow_c3_minus_c4_7d": {
+      "description": "Sensorimotor mu/beta band (8.0-30.0 Hz) C3 vs C4 patch log-power asymmetry over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        0.001,
+        0.001,
+        0.001,
+        1.0,
+        0.001
+      ],
+      "ba_mean": 0.605997,
+      "ba_ci95": [
+        0.584433,
+        0.62869
+      ],
+      "auc_mean": 0.643227,
+      "auc_ci95": [
+        0.614909,
+        0.671988
+      ],
+      "pooled_ba": 0.606067,
+      "pred_t2_rate": 0.486292
+    },
+    "ubm_c3_minus_c4_patches_7d": {
+      "description": "UBM-preprocessed (0.1-75 Hz) central bipolar C3 - C4 waveform patch means over 0.5-4.0 s (7 features)",
+      "n_features": 7,
+      "chosen_cs": [
+        0.1,
+        1.0,
+        0.1,
+        0.01,
+        0.1
+      ],
+      "ba_mean": 0.694856,
+      "ba_ci95": [
+        0.669362,
+        0.716644
+      ],
+      "auc_mean": 0.760127,
+      "auc_ci95": [
+        0.73201,
+        0.78358
+      ],
+      "pooled_ba": 0.694831,
+      "pred_t2_rate": 0.493708
+    }
+  },
+  "immutable_hashes_verified": {
+    "runs/cu_ledger.csv": "985579dfb27cba0a435c5e0fdf2c43a2230bb66182e1093b5c7a08a690a126ad",
+    "runs/cu_reservations.jsonl": "3848d7f27008011f5a500ae731993d861b6c2c2a2cedd070660a9558727fb27c",
+    "runs/p3_3_summary.json": "28b1f3f6f4c6a501b00c79e702fdfebff3ff5dc032f8b896cff423fa4c9d3c10",
+    "runs/p3_5_probing_ci.json": "d6c0bc7b0409ff62114075ce39ff0fc3a774b0366784c8b35d4c1a2bd5c25a3a",
+    "scripts/p3_5_sync_p3_3.py": "b4a77162a9079b6809d99a8c13cfc56298cf0f549fb514081ecfa1fdb42fbb66"
+  },
+  "elapsed_seconds": 50.751
+}

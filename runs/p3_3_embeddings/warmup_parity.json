@@ -1,0 +1,28 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "model_load_seconds": 29.47,
+  "standard_1005_coord_l2_diff_m_mean": 0.010202,
+  "standard_1005_coord_l2_diff_m_max": 0.017173,
+  "parity": {
+    "native_ref": {
+      "global_mean_max_abs_diff": 0.0,
+      "time_selected_global_mean_max_abs_diff": 0.0,
+      "global_mean_cosine_sim": 1.0,
+      "time_selected_global_mean_cosine_sim": 1.0,
+      "tolerance": 0.0001,
+      "passed": true,
+      "elapsed_seconds": 179.15
+    },
+    "post_dropout_car_k": {
+      "global_mean_max_abs_diff": 0.0,
+      "time_selected_global_mean_max_abs_diff": 0.0,
+      "global_mean_cosine_sim": 1.0,
+      "time_selected_global_mean_cosine_sim": 1.0,
+      "tolerance": 0.0001,
+      "passed": true,
+      "elapsed_seconds": 178.37
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 391.381
+}

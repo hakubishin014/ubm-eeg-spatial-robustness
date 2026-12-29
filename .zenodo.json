@@ -1,0 +1,65 @@
+{
+  "title": "Spatial Representation Robustness of the Universal Brain Model under Electrode Reduction and Montage Shifts: Reproducibility Code, Aggregated Results, and Preprint Archive",
+  "version": "0.1.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-29",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Kato, Sora",
+      "affiliation": "Graduate School of Human Sciences, Waseda University, Tokorozawa, Saitama, Japan",
+      "orcid": "0009-0006-7824-3266"
+    },
+    {
+      "name": "Nishimura, Shoji",
+      "affiliation": "Faculty of Human Sciences, Waseda University, Tokorozawa, Saitama, Japan",
+      "orcid": "0000-0001-5975-2002"
+    }
+  ],
+  "description": "<p>Clean reproducibility archive accompanying the preprint <em>Spatial Representation Robustness of the Universal Brain Model under Electrode Reduction and Montage Shifts: A Controlled Evaluation on Cue-Confounded 64-Channel Motor Imagery EEG</em>.</p><p>This deposit contains the custom preprocessing adapter, experimental configuration manifests, subject-disjoint five-fold CV split definition, aggregated representation-geometry and linear-probing summary JSONs across 76 frozen <code>universal-brain-base</code> (<code>@v0.1</code>) inference passes on OpenNeuro <code>ds004362</code> (106 subjects, 318 recordings, 4,450 clean 8 s windows), same-fold lateralized ocular/gaze proxy baselines, unit tests, publication figures, preprint manuscript (Markdown and PDF), and SHA-256 integrity manifests.</p><p><strong>License Separation:</strong> Custom analysis code, scripts, tests, configs, and aggregated JSON/CSV reproducibility artifacts are licensed under the <strong>MIT License</strong>. Manuscript text, tables, and figures (<code>paper/draft.md</code>, <code>paper/draft_biorxiv.pdf</code>, <code>paper/figures/*</code>) are licensed separately under <strong>CC BY-NC-ND 4.0</strong>. Third-party EEG recordings (OpenNeuro <code>ds004362</code> v1.0.1 under <strong>CC0</strong>; upstream PhysioNet EEGMMIDB v1.0.0 under <strong>ODC-By v1.0</strong>) and Meta FAIR's pretrained <code>facebook/universal-brain-base</code> (<code>@v0.1</code>) weights (<strong>CC BY-NC 4.0</strong>) are NOT redistributed in this archive.</p>",
+  "keywords": [
+    "Universal Brain Model",
+    "EEG foundation model",
+    "electrode dropout",
+    "common average reference",
+    "3D spatial coordinates",
+    "ocular cue confound",
+    "motor imagery EEG",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.18112/openneuro.ds004362.v1.0.1",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.13026/C28G6P",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.1109/TBME.2004.827072",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/facebookresearch/universal-brain",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://huggingface.co/facebook/universal-brain-base",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "model"
+    }
+  ],
+  "notes": "Dual-license notice: Custom analysis code and reproducibility artifacts are licensed under MIT. Manuscript prose, tables, and figures (paper/draft.md, paper/draft_biorxiv.pdf, paper/figures/*) are licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). External third-party assets not redistributed here: OpenNeuro ds004362 v1.0.1 (CC0), PhysioNet EEGMMIDB v1.0.0 (ODC-By v1.0), Meta FAIR UBM source code (MIT), and facebook/universal-brain-base @v0.1 pretrained weights (CC BY-NC 4.0). Before finalizing Zenodo publication, add the GitHub repository URL and bioRxiv DOI to related_identifiers once minted."
+}

@@ -1,0 +1,20 @@
+date,phase,gpu,minutes,est_cu,cumulative_cu,artifact_hash
+2026-12-25,P0,none,0.0,0.0,0.0,p0_no_gpu
+2026-12-25,P1,none,0.0,0.0,0.0,p1_init_dry_run
+2026-12-25,P1,Tesla T4,0.6419,0.014122,0.014122,778d42fe22504197
+2026-12-25,P1_vm_setup,Tesla T4,1.3081,0.015878,0.030000,18c423a1aebf5afc
+2026-12-25,P1_round3_parity,Tesla T4,0.8946,0.019682,0.049682,3f9bbc3d8ba9eabd
+2026-12-25,P1_round3_vm_setup,Tesla T4,0.8983,0.019763,0.069445,605483535d1019c5
+2026-12-26,p3_1_subcohort_calibration_aborted,L4,0.0004,0.000012,0.069457,9a0607c93f5fa962
+2026-12-26,p3_1_subcohort_calibration_timed_out,L4,3.3564,0.095098,0.164555,c82edccda4b4813d
+2026-12-26,p3_2_core_fsaverage_extraction_aborted,L4,1.4602,0.041372,0.205927,a486e6320f1acf3d
+2026-12-26,p3_2_core_fsaverage_extraction_aborted,L4,1.4289,0.040486,0.246413,e614339055df5824
+2026-12-26,p3_2_core_fsaverage_extraction_aborted,L4,25.7569,1.171940,1.418353,d31f4ede2509594c
+2026-12-26,p3_2_core_fsaverage_extraction,NVIDIA L4,71.9353,3.273055,4.691408,8a008d42f3612616
+2026-12-26,p3_3_montage_template_and_diagnostics_aborted,L4,6.0398,0.274811,4.966219,520c200a629675bf
+2026-12-26,p3_3_montage_template_and_diagnostics_aborted,L4,12.1817,0.554267,5.520486,ac73af7eb6629305
+2026-12-26,p3_3_montage_template_and_diagnostics_aborted,L4,10.0946,0.459304,5.979790,94116375f8e252b0
+2026-12-26,p3_3_montage_template_and_diagnostics_aborted,L4,18.1060,0.823823,6.803613,c1fce594417e54ca
+2026-12-26,p3_3_montage_template_and_diagnostics_aborted,L4,10.6437,0.484290,7.287903,38063b75820cb387
+2026-12-27,p3_3_montage_template_and_diagnostics_aborted,L4,7.7030,0.350489,7.638392,3312c937ce9cf7f1
+2026-12-27,p3_3_montage_template_and_diagnostics,NVIDIA L4,66.0370,3.004683,10.643075,026edd845b084c10

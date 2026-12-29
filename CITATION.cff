@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this software or reproducibility archive, please cite it as below. Note that custom analysis code is licensed under MIT, whereas the accompanying manuscript and figures (paper/draft.md, paper/draft_biorxiv.pdf, paper/figures/) are licensed under CC BY-NC-ND 4.0."
+title: "Spatial Representation Robustness of the Universal Brain Model under Electrode Reduction and Montage Shifts: A Controlled Evaluation on Cue-Confounded 64-Channel Motor Imagery EEG"
+version: "0.1.0"
+date-released: "2026-12-29"
+type: software
+license: MIT
+authors:
+  - family-names: "Kato"
+    given-names: "Sora"
+    orcid: "https://orcid.org/0009-0006-7824-3266"
+    affiliation: "Graduate School of Human Sciences, Waseda University, Tokorozawa, Saitama, Japan"
+    email: "sora-k01@moegi.waseda.jp"
+  - family-names: "Nishimura"
+    given-names: "Shoji"
+    orcid: "https://orcid.org/0000-0001-5975-2002"
+    affiliation: "Faculty of Human Sciences, Waseda University, Tokorozawa, Saitama, Japan"
+    email: "kickaha@waseda.jp"
+keywords:
+  - "Universal Brain Model"
+  - "EEG foundation model"
+  - "electrode dropout"
+  - "common average reference"
+  - "3D spatial coordinates"
+  - "ocular cue confound"
+  - "reproducibility"
+abstract: >-
+  Reproducibility codebase, locked configuration manifests, aggregated
+  representation-geometry and linear-probing summary JSONs, ocular/gaze
+  confound baselines, and preprint manuscript auditing the within-dataset
+  spatial representation robustness of frozen facebook/universal-brain-base
+  (@v0.1) embeddings on OpenNeuro ds004362 (PhysioNet EEGMMIDB TASK2;
+  106 subjects, 318 recordings, 4,450 clean 8 s windows) across 64/32/16/8
+  channels, four dropout modes, reference transformations, and spatial-coordinate
+  diagnostics. Custom code is licensed under MIT; manuscript text, tables, and
+  figures are licensed under CC BY-NC-ND 4.0. Raw EEG data (ds004362, CC0 /
+  PhysioNet ODC-By v1.0) and UBM @v0.1 weights (CC BY-NC 4.0) are external
+  third-party assets not redistributed in this archive.
+references:
+  - type: dataset
+    title: "EEG Motor Movement/Imagery Dataset (ds004362, Version 1.0.1)"
+    authors:
+      - name: "OpenNeuro / NEMAR"
+    year: 2022
+    doi: "10.18112/openneuro.ds004362.v1.0.1"
+  - type: dataset
+    title: "EEG Motor Movement/Imagery Dataset (Version 1.0.0)"
+    authors:
+      - family-names: "Schalk"
+        given-names: "Gerwin"
+      - family-names: "McFarland"
+        given-names: "Dennis J."
+      - family-names: "Hinterberger"
+        given-names: "Thilo"
+      - family-names: "Birbaumer"
+        given-names: "Niels"
+      - family-names: "Wolpaw"
+        given-names: "Jonathan R."
+    year: 2009
+    doi: "10.13026/C28G6P"

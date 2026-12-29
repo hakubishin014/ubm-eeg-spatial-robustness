@@ -1,0 +1,58 @@
+{
+  "generated_utc": "2026-12-27T10:29:19.479497+00:00",
+  "gpu_cu_used": 0.0,
+  "script_path": "scripts/p3_5_sync_p3_3.py",
+  "script_sha256": "b4a77162a9079b6809d99a8c13cfc56298cf0f549fb514081ecfa1fdb42fbb66",
+  "command": "/opt/anaconda3/bin/python3 scripts/p3_5_sync_p3_3.py --workers 6",
+  "python_version": "3.12.12",
+  "sklearn_version": "1.6.1",
+  "numpy_version": "1.26.4",
+  "immutable_inputs_verified": {
+    "runs/cu_ledger.csv": {
+      "sha256": "985579dfb27cba0a435c5e0fdf2c43a2230bb66182e1093b5c7a08a690a126ad",
+      "unchanged": true,
+      "rows": 19,
+      "cumulative_cu": 10.643075
+    },
+    "runs/cu_reservations.jsonl": {
+      "sha256": "3848d7f27008011f5a500ae731993d861b6c2c2a2cedd070660a9558727fb27c",
+      "unchanged": true,
+      "session_stops_used": 11,
+      "max_session_stops": 13,
+      "unreconciled_count": 0
+    }
+  },
+  "outputs": {
+    "runs/p3_3_summary.json": "28b1f3f6f4c6a501b00c79e702fdfebff3ff5dc032f8b896cff423fa4c9d3c10",
+    "runs/p3_5_probing_ci.json": "d6c0bc7b0409ff62114075ce39ff0fc3a774b0366784c8b35d4c1a2bd5c25a3a"
+  },
+  "elapsed_seconds": 632.91,
+  "template_contrast_ba_ci_counts": {
+    "total_cells": 17,
+    "strictly_positive": 7,
+    "crossing_zero": 10,
+    "strictly_negative": 0,
+    "positive_cells": [
+      "standard_1005__native_ref__uniform__k16__seednone",
+      "standard_1005__native_ref__uniform__k32__seednone",
+      "standard_1005__post_dropout_car_k__motor_cortex_keep__k16__seednone",
+      "standard_1005__post_dropout_car_k__motor_cortex_keep__k8__seednone",
+      "standard_1005__post_dropout_car_k__uniform__k16__seednone",
+      "standard_1005__post_dropout_car_k__uniform__k32__seednone",
+      "standard_1005__post_dropout_car_k__uniform__k8__seednone"
+    ],
+    "crossing_cells": [
+      "standard_1005__native_ref__motor_cortex_drop__k16__seednone",
+      "standard_1005__native_ref__motor_cortex_drop__k32__seednone",
+      "standard_1005__native_ref__motor_cortex_drop__k8__seednone",
+      "standard_1005__native_ref__motor_cortex_keep__k16__seednone",
+      "standard_1005__native_ref__motor_cortex_keep__k32__seednone",
+      "standard_1005__native_ref__motor_cortex_keep__k8__seednone",
+      "standard_1005__native_ref__uniform__k64__seednone",
+      "standard_1005__native_ref__uniform__k8__seednone",
+      "standard_1005__post_dropout_car_k__motor_cortex_keep__k32__seednone",
+      "standard_1005__post_dropout_car_k__uniform__k64__seednone"
+    ],
+    "negative_cells": []
+  }
+}

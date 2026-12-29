@@ -1,0 +1,36 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Large external raw EEG data, waveform shards, and UBM embedding caches
+data/
+runs/shards/*.npz
+runs/shards/shard_manifest.json
+runs/p3_2_embeddings/
+runs/p3_3_embeddings/A/
+runs/p3_3_embeddings/B/
+runs/p3_3_embeddings/C/
+runs/p3_3_embeddings/D/
+runs/p3_3_embeddings/checkpoint_manifest.json
+runs/p3_2_work/
+runs/p3_3_work/
+runs/smoke_*/
+
+# Machine-local logs, private account balances & temporary scratch
+runs/cu_reservations.jsonl
+runs/p3_1_calibration.json
+scratch/
+*.tmp
+*.log

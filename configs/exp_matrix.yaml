@@ -1,0 +1,501 @@
+# P2 Experimental Design Lock — UBM Electrode Dropout & Montage Robustness
+# Round 2 Unblock Revision (schema_version 1.1.0, 0 CU spent in P2).
+# Resolves adversarial_p2.md MAJOR M-1..M-7 & MINOR m-1..m-6.
+# MUST be loaded via `src/config_loader.py` and executed via `src/p3_runner_common.py::run_gpu_stage`.
+
+phase: "P2_EXPERIMENTAL_DESIGN_LOCK"
+schema_version: "1.1.0"
+locked_date: "2026-12-25"
+p1_gate_status: "PASS_WITH_CONDITIONS"
+
+# ---------------------------------------------------------------------------
+# 1. Manual PDF HOLD Gate Declarations (M-7 hardened allowlist + fail-closed)
+# ---------------------------------------------------------------------------
+# Only HOLD-1 (banville_ubm_paper) is enabled at runtime.
+# HOLD-2 and HOLD-3 experimental branches remain explicitly disabled (`false`).
+# Note: papers/manual_queue.md has 1 unresolved PENDING_USER entry (`luo2021_ch_dropout`).
+hold_dependencies:
+  - "HOLD-1"
+hold_gated_conditions:
+  assume_bci2000_hardware_filter: "HOLD-2"
+  assume_bci2000_hardware_reference: "HOLD-2"
+  compare_classical_mi_baselines: "HOLD-3"
+  use_luo2021_dropout_protocol: "HOLD-3"
+assume_bci2000_hardware_filter: false
+assume_bci2000_hardware_reference: false
+compare_classical_mi_baselines: false
+use_luo2021_dropout_protocol: false
+luo2021_unlock_policy:
+  required_manual_queue_entry: "luo2021_ch_dropout"
+  required_manual_queue_status: "AVAILABLE"
+  requires_p2_relock_and_schema_bump: true
+  notes: "use_luo2021_dropout_protocol may only become true after luo2021_ch_dropout is AVAILABLE in papers/manual_queue.md AND P2 is re-locked with an incremented schema_version."
+
+# ---------------------------------------------------------------------------
+# 2. Role-Separated Seed Registry (m-5 fix; AGENTS.md §8 logged seed policy)
+# ---------------------------------------------------------------------------
+seed_registry:
+  seed_change_requires_log: true
+  outer_split_seed: 42
+  inner_cv_and_probe_seed: 20260202
+  bootstrap_ci_seed: 20260101
+  permutation_null_seed: 20260303
+  random_dropout_seeds: [101, 202, 303, 404, 505]
+  random_dropout_reduced_3seed_prefix: [101, 202, 303]
+  coord_shuffled_seeds: [701, 702, 703]
+  deterministic_modes_seed_invariant: true
+
+# ---------------------------------------------------------------------------
+# 3. Frozen Model & Input Contract (verified in P1 Round 3)
+# ---------------------------------------------------------------------------
+model:
+  family: "universal_brain"
+  checkpoint_size: "base"
+  device_modality: "eeg"
+  frozen_encoder: true
+  embedding_dim: 768
+  sfreq_hz: 200.0
+  window_seconds: 8.0
+  window_samples: 1600
+  patch_size_samples: 100
+  time_patches_per_window: 16
+  preprocessing:
+    mode: "continuous_recording_before_slicing"
+    bandpass_hz: [0.1, 75.0]
+    notch_hz: [50.0, 60.0]
+    robust_scaling_clip: 20.0
+    allow_fragment_preprocess: false
+
+# ---------------------------------------------------------------------------
+# 4. Core Experimental Matrix Axes & Frozen Channel Sets Manifest (M-3 / M-4)
+# ---------------------------------------------------------------------------
+channel_counts: [64, 32, 16, 8]
+
+dropout_modes_manifest:
+  path: "configs/channel_sets_manifest.json"
+  manifest_sha256: "9405ddd16ea6eea7b90f06673bd02c3bbaa33701e325f319c50cddbebcc03fe6"
+  verify_recomputation_on_load: true
+  held_identical_across_coordinate_templates:
+    - "fsaverage_1005"
+    - "standard_1005"
+  peripheral_eog_emg_channels:
+    - "Fp1"
+    - "Fpz"
+    - "Fp2"
+    - "AF7"
+    - "AF3"
+    - "AFz"
+    - "AF4"
+    - "AF8"
+    - "T9"
+    - "T10"
+    - "Iz"
+
+dropout_modes:
+  uniform:
+    description: "Deterministic Cz-anchored greedy farthest-point sampling (FPS) on true MNI305 3D coordinates (strictly nested across K)."
+    stochastic: false
+    seeds: []
+    symmetric_mni305: false
+    verified_8ch_set: ["Cz", "Fp2", "F3", "T7", "T10", "P3", "P4", "Iz"]
+  random:
+    description: "Nested per-seed uniform random channel permutation without replacement (K=8 subset of K=16 subset of K=32 subset of K=64)."
+    stochastic: true
+    sampling_strategy: "nested_per_seed_permutation_prefix"
+    seeds: [101, 202, 303, 404, 505]
+    reduced_3seed_prefix: [101, 202, 303]
+    symmetric_mni305: false
+  motor_cortex_keep:
+    description: "Retain K electrodes closest to sensorimotor anchors (C3, C4, Cz) using left/right mirror pairing in true MNI305 RAS+ space (low-density MI-BCI cap simulation)."
+    stochastic: false
+    seeds: []
+    symmetric_mni305: true
+    motor_anchors: ["C3", "C4", "Cz"]
+    verified_8ch_set: ["C5", "C3", "Cz", "C4", "C6", "CP3", "CPz", "CP4"]
+  motor_cortex_drop:
+    description: "Farthest-K retention from sensorimotor anchors (C3, C4, Cz) using left/right mirror pairing in true MNI305 RAS+ space (peripheral/distal-only retention; motor-absent + peripheral EOG/EMG/cap-edge regime, NOT isolated focal motor-strip excision)."
+    stochastic: false
+    seeds: []
+    symmetric_mni305: true
+    motor_anchors: ["C3", "C4", "Cz"]
+    verified_8ch_set: ["Fp1", "Fpz", "Fp2", "AFz", "O1", "Oz", "O2", "Iz"]
+    peripheral_eog_emg_confound_summary:
+      k64: {count: 11, fraction: 0.171875}
+      k32: {count: 11, fraction: 0.34375}
+      k16: {count: 9, fraction: 0.5625}
+      k8: {count: 5, fraction: 0.625}
+    confound_interpretation_rule: "Low-K motor_cortex_drop retains 56.25-62.5% peri-ocular/temporal/inion peripheral electrodes (Fp*, AF*, T9/T10, Iz); interpret strictly as peripheral-only retention combining motor absence with peripheral EOG/EMG SNR and cap-edge coordinate extrapolation."
+
+montage_axes:
+  primary_references:
+    - "native_ref"
+    - "post_dropout_car_k"
+  coordinate_templates:
+    primary: "fsaverage_1005"
+    sensitivity: "standard_1005"
+    comparison_pair:
+      - "fsaverage_1005"
+      - "standard_1005"
+    channel_sets_held_identical_to_manifest: true
+    round3_parity_baseline:
+      coord_l2_diff_m_mean: 0.0102
+      coord_l2_diff_m_max: 0.01717
+      token_global_mean_cosine_sim: 0.98608
+      token_sustained_mi_anchor_cosine_sim: 0.95847
+      token_per_channel_cosine_sim: 0.94588
+    sensitivity_scope:
+      channel_counts: [64, 32, 16, 8]
+      native_ref_modes: ["uniform", "motor_cortex_keep", "motor_cortex_drop"]
+      post_dropout_car_k_modes: ["uniform", "motor_cortex_keep"]
+      scope_restriction_note: "Template sensitivity excludes random mode and motor_cortex_drop + post_dropout_car_k; P4/P5 claims on standard_1005 are restricted strictly to these enumerated deterministic cells (m-4)."
+  diagnostic_controls:
+    pre_dropout_car_64_leak_ablation:
+      enabled: true
+      isolated_from_primary: true
+      allow_pre_dropout_car_leak: true
+      purpose: "Quantify dropped-channel information leakage when 64-ch CAR precedes dropout (CONF-1 diagnostic only)."
+      channel_counts: [32, 16, 8]
+      dropout_modes: ["motor_cortex_drop", "uniform"]
+    coord_shuffled_3d_sensitivity:
+      enabled: true
+      isolated_from_primary: true
+      purpose: "Negative control permuting 3D channel_positions relative to waveforms to test genuine 3D spatial-coordinate reliance."
+      channel_counts: [64]
+      reference_scheme: "native_ref"
+      seeds: [701, 702, 703]
+
+# ---------------------------------------------------------------------------
+# 5. Token Aggregation & Anchor Metric Redesign (M-3 fix)
+# ---------------------------------------------------------------------------
+aggregation:
+  primary:
+    name: "sustained_mi_time_patches"
+    constant_name: "SUSTAINED_MI_TIME_PATCH_INDICES"
+    time_patch_indices: [1, 2, 3, 4, 5, 6, 7]
+    time_window_seconds: [0.5, 4.0]
+    primary_probe_feature: "time_selected_global_mean"
+    rationale: "Excludes 0.0-0.5 s visual cue ERP (patch 0) and 4.0-8.0 s offset VEP / rest period (patches 8..15). Fixing primary_probe_feature to time_selected_global_mean prevents forking paths and guarantees 100% defined cross-mode comparisons."
+    poolings:
+      - "time_selected_global_mean"
+      - "time_selected_per_channel_mean"
+      - "time_selected_anchor_mean"
+  secondary:
+    full_window_time_patch_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    full_window_seconds: [0.0, 8.0]
+    poolings:
+      - "global_mean"
+      - "anchor_mean"
+      - "per_channel_mean"
+    within_mode_common_anchor_tokens:
+      cross_mode_comparison_prohibited: true
+      missing_anchor_policy: "strict_na_no_imputation"
+      rationale: "motor_cortex_keep K=8 and motor_cortex_drop K=8 are strictly disjoint by construction, and uniform K=8 retains only Cz from {C3,C4,Cz}. Therefore anchor cosine similarity is strictly a within-mode K-curve diagnostic; cross-mode comparisons use time_selected_global_mean and per_channel_surviving_token_cosine_vs_64ch."
+      by_mode:
+        uniform:
+          anchors: ["Cz"]
+          full_k8_intersection: ["Cz", "Fp2", "F3", "T7", "T10", "P3", "P4", "Iz"]
+          motor_anchors_by_k:
+            k64: ["C3", "C4", "Cz"]
+            k32: ["C3", "C4", "Cz"]
+            k16: ["C3", "Cz"]
+            k8: ["Cz"]
+        motor_cortex_keep:
+          anchors: ["C3", "C4", "Cz"]
+          full_k8_intersection: ["C5", "C3", "Cz", "C4", "C6", "CP3", "CPz", "CP4"]
+        motor_cortex_drop:
+          anchors: ["O1", "O2", "Oz"]
+          full_k8_intersection: ["Fp1", "Fpz", "Fp2", "AFz", "O1", "Oz", "O2", "Iz"]
+        random:
+          anchors: "per_seed_nested_k8_prefix"
+          fixed_motor_anchors_policy: "diagnostic_only_strict_na_if_empty"
+
+# ---------------------------------------------------------------------------
+# 6. Cohort, Exclusions, Sensitivity Rules & 0-CU Sharding Plan (M-6 / m-3)
+# ---------------------------------------------------------------------------
+cohort_and_exclusions:
+  dataset_id: "ds004362"
+  dataset_doi: "doi:10.18112/openneuro.ds004362.v1.0.1"
+  license: "CC0"
+  total_subjects: 109
+  total_dataset_runs: 1526
+  primary_task: "TASK2_imagined_left_vs_right_fist"
+  primary_runs: [4, 8, 12]
+  target_labels: ["T1", "T2"]
+  exclude_foreign_task_intrusion: true
+  excluded_subjects:
+    - "sub-088"
+    - "sub-092"
+    - "sub-100"
+  exclusion_rationale:
+    sub_088: "128 Hz sampling rate (Nyquist 64 Hz < 75 Hz UBM bandpass) and 6.5 s trial cycle causing 54/54 foreign-task-intruded 8 s windows (0 clean) on Runs 4/8/12."
+    sub_092: "128 Hz sampling rate (Nyquist 64 Hz < 75 Hz UBM bandpass) and 6.5 s trial cycle causing 54/54 foreign-task-intruded 8 s windows (0 clean) on Runs 4/8/12."
+    sub_100: "128 Hz sampling rate (Nyquist 64 Hz < 75 Hz UBM bandpass) and reduced 24-event run structure (33 clean windows)."
+  foreign_intrusion_excluded_windows_runs_4_8_12: 108
+  primary_subject_count: 106
+  primary_recording_count: 318
+  primary_clean_windows: 4450
+  special_case_handling:
+    sub-104_run-8:
+      observed_sfreq_hz: 160.0
+      observed_duration_s: 106.0
+      clean_windows: 12
+      primary_action: "KEEP_IN_PRIMARY"
+      sensitivity_action: "CPU_0CU_LEAVE_OUT_SENSITIVITY_N106_W4438"
+      notes: "Zero foreign-task intrusion; shortened by 17-19 s (12 clean windows vs 14 normal). Leaving out run-8 keeps sub-104 via runs 4 & 12 (subject count remains N=106)."
+    sub-106_run-5:
+      observed_sfreq_hz: 160.0
+      observed_duration_s: 37.0
+      primary_action: "NOT_IN_PRIMARY_RUNS_4_8_12"
+      auxiliary_action: "EXCLUDE_IF_EXECUTION_RUNS_AUDITED"
+      notes: "Run 5 is TASK3 motor execution; sub-106 Runs 4/8/12 are full 125.0 s (42 clean windows)."
+    sub-089:
+      observed_sfreq_hz: 160.0
+      observed_duration_runs_4_8_12_s: 123.0
+      observed_anomaly_run: "run-03 (181.0 s, 44 events, non-target motor execution)"
+      clean_windows_runs_4_8_12: 42
+      primary_action: "KEEP_IN_PRIMARY_N106"
+      sensitivity_action: "CPU_0CU_LEAVE_OUT_SENSITIVITY_N105_W4408"
+      notes: "Matches standard 105-subject eegmmidb literature sensitivity without spending extra GPU CU."
+  sensitivity_cohorts:
+    execution_environment: "local_cpu_0cu_on_cached_embeddings"
+    reuse_primary_subject_folds_no_reassignment: true
+    fold_file: "runs/splits/subject_folds_seed42.json"
+    cohorts:
+      primary_n106_w4450:
+        n_subjects: 106
+        n_recordings: 318
+        n_windows: 4450
+        excluded_subjects: ["sub-088", "sub-092", "sub-100"]
+        excluded_subject_runs: []
+      loo_sub089_n105_w4408:
+        n_subjects: 105
+        n_recordings: 315
+        n_windows: 4408
+        excluded_subjects: ["sub-088", "sub-092", "sub-100", "sub-089"]
+        excluded_subject_runs: []
+      loo_sub104run8_n106_w4438:
+        n_subjects: 106
+        n_recordings: 317
+        n_windows: 4438
+        excluded_subjects: ["sub-088", "sub-092", "sub-100"]
+        excluded_subject_runs: ["sub-104_run-8"]
+      loo_both_n105_w4396:
+        n_subjects: 105
+        n_recordings: 314
+        n_windows: 4396
+        excluded_subjects: ["sub-088", "sub-092", "sub-100", "sub-089"]
+        excluded_subject_runs: ["sub-104_run-8"]
+  optional_auxiliary_replication:
+    task: "TASK4_imagined_both_fists_vs_both_feet"
+    runs: [6, 10, 14]
+    enabled_only_if_p3_4_unlock_gate_passes: true
+    prerequisite_audit_before_p3_4:
+      required: true
+      cu_cost: 0.0
+      checks:
+        - "audit_task4_runs_6_10_14_for_foreign_task_intrusion_and_shortened_durations"
+        - "audit_sub089_and_128hz_exclusions_on_task4_runs_6_10_14"
+        - "build_and_verify_0cu_task4_shard_manifest_with_sha256_and_all_false_bad_masks"
+  cpu_sharding_plan:
+    cu_cost: 0.0
+    execution_environment: "local_cpu_only"
+    currently_present_waveforms: 1
+    total_dataset_runs: 1526
+    target_primary_runs: 318
+    remaining_primary_runs_to_fetch: 317
+    shard_builder_entrypoint: "src/data/shard_builder.py::build_subject_run_shard"
+    output_dir: "runs/shards"
+    shard_manifest_path: "runs/shards/shard_manifest.json"
+    shard_format: "compressed_npz_continuous_200hz"
+    required_checks_before_p3_gpu:
+      - "verify_318_primary_shards_exist_and_sha256_manifest_recorded"
+      - "verify_exact_4450_clean_windows_and_zero_foreign_intrusion"
+      - "verify_true_mni305_anatomical_guards_on_all_shards"
+      - "verify_all_bad_channel_masks_false_content_on_all_shards"
+
+# ---------------------------------------------------------------------------
+# 7. Evaluation Protocol & Statistical Rigor (M-5, m-1, m-4, m-5; 0-CU CPU)
+# ---------------------------------------------------------------------------
+evaluation:
+  execution_environment: "local_cpu_0cu"
+  split_protocol:
+    type: "subject_disjoint_5fold_cv"
+    split_file: "runs/splits/subject_folds_seed42.json"
+    split_sha256: "283925a7668c5e6fd6403dd5a0d2274c9e60277ba325824cbb2ecc6cf4dcff6f"
+    n_splits: 5
+    seed: 42
+    allow_subject_overlap: false
+    reuse_for_sensitivity_cohorts: true
+    standardize_features_inside_fold_only: true
+    verified_per_subject_label_balance: "105 subjects exact (21 T1, 21 T2); sub-104 exact (20 T1, 20 T2); total 4450 clean windows (2225 T1, 2225 T2)"
+  probe_protocol:
+    primary_feature: "time_selected_global_mean"
+    regimes:
+      within_condition_retrained:
+        description: "Fit StandardScaler + L2 LogisticRegression strictly on outer training fold of each (mode, K, ref, template) condition and evaluate on held-out subjects of the same condition (measures retained task information)."
+      train_64ch_eval_reduced_k:
+        description: "Fit StandardScaler + L2 LogisticRegression on matching-reference 64ch outer training fold and evaluate zero-retrain on held-out subjects under reduced-K / montage-shifted conditions (measures direct shift robustness)."
+    model_and_hyperparameters:
+      classifier: "LogisticRegression"
+      penalty: "l2"
+      solver: "lbfgs"
+      max_iter: 2000
+      class_weight: "balanced"
+      random_state: 20260202
+      scaler: "StandardScaler_fit_inside_outer_train_fold_only"
+      c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+      inner_cv:
+        type: "StratifiedGroupKFold"
+        n_splits: 4
+        shuffle: true
+        random_state: 20260202
+        subject_disjoint: true
+        scoring: "balanced_accuracy"
+  reference_comparison_protocol:
+    primary_64ch_reference_matching: "same_reference_scheme"
+    primary_rule_description: "Compare native_ref reduced-K strictly against native_ref 64ch, and post_dropout_car_k reduced-K strictly against post_dropout_car_k 64ch (64ch CAR) to isolate channel reduction from reference shift."
+    secondary_total_shift_reference: "native_ref_64ch"
+    secondary_rule_description: "Also report post_dropout_car_k reduced-K against native_ref 64ch as total combined dropout+re-referencing shift."
+  chance_floor_and_go_no_go:
+    chance_floor_balanced_accuracy: 0.5
+    require_64ch_ci95_low_gt_chance: true
+    label_permutation_null:
+      enabled: true
+      execution_environment: "local_cpu_0cu"
+      level: "subject_cluster_label_permutation"
+      n_permutations: 200
+      seed: 20260303
+      require_64ch_ba_gt_null_p95: true
+    fallback_if_below_floor: "halt_probe_degradation_claims_and_report_representation_geometry_metrics_only"
+  metrics:
+    primary:
+      - "balanced_accuracy_linear_probe"
+      - "roc_auc_linear_probe"
+      - "global_mean_cosine_similarity_vs_64ch"
+      - "per_channel_surviving_token_cosine_vs_64ch"
+    secondary:
+      - "linear_cka_vs_64ch_embeddings"
+      - "within_mode_common_anchor_cosine_vs_64ch"
+      - "full_window_16patch_diagnostics"
+  confidence_intervals:
+    method: "paired_subject_cluster_bootstrap"
+    n_resamples: 1000
+    confidence_level: 0.95
+    seed: 20260101
+    random_seed_aggregation_order: "average_across_random_seeds_within_subject_first_then_paired_subject_cluster_bootstrap"
+    multiple_comparisons_policy: "descriptive_ci_reporting_no_familywise_significance_claims"
+  claim_scope_guardrail:
+    ubm_pretraining_overlap_detected: true
+    overlapping_dataset_entry: "Schalk2004Bci2000 (universal_brain/configs/eeg.yaml::datasets.extended)"
+    ubm_pretraining_masking_design: "<=64 random sensor subsets + 75% random space-time masking"
+    permitted_claims:
+      - "within-dataset spatial representation robustness under electrode count reduction, consistent with UBM's pretraining random sensor-subset and 75% masking objective"
+      - "sensitivity to re-referencing (native_ref vs post_dropout_car_k) and 3D coordinate templates (standard_1005 claims restricted strictly to enumerated deterministic sensitivity cells)"
+      - "3D spatial-coordinate dependence vs coord-shuffled negative control"
+      - "farthest-K peripheral-only retention behavior (motor_cortex_drop combining motor absence with peripheral EOG/EMG SNR and cap-edge coordinate extrapolation)"
+    prohibited_claims:
+      - "zero-shot cross-dataset generalization on ds004362"
+      - "emergent channel-dropout robustness independent of UBM pretraining objective and dataset overlap"
+      - "cross-subject classification SOTA leaderboard claims"
+      - "interpreting low-K motor_cortex_drop degradation as pure focal motor-strip removal unconfounded by peripheral EOG/EMG electrodes"
+      - "quantitative baseline comparisons depending on luo2021_ch_dropout while PENDING_USER"
+
+# ---------------------------------------------------------------------------
+# 8. P3 Batch Runner Contract & CU Budget Lock (M-1, M-2, M-6, M-7, m-2)
+# ---------------------------------------------------------------------------
+p3_runner_contract:
+  common_runner_entrypoint: "src/p3_runner_common.py::run_gpu_stage"
+  forbid_direct_enforce_cu_budget_in_p3_scripts: true
+  require_config_loader: true
+  config_loader_module: "src/config_loader.py"
+  allow_hold_override: false
+  require_enforce_cu_budget: true
+  require_append_cu_ledger: true
+  budget_module: "src/smoke_test_l4.py"
+  reservation_log_path: "runs/cu_reservations.jsonl"
+  block_on_orphan_reservations: true
+  max_session_minutes_hard_cap: 180.0
+  max_concurrent_sessions: 1
+  max_session_stops: 13
+  require_shard_manifest_sha256: true
+  shard_manifest_path: "runs/shards/shard_manifest.json"
+  expected_shard_count: 318
+  expected_clean_windows: 4450
+  require_all_bad_channel_masks_false: true
+  bad_channel_policy: "fail_fast_no_interpolation"
+  include_vm_boot_overhead_in_planned_cu: true
+  vm_boot_overhead_cu_per_session: 0.15
+  allow_no_append_ledger_on_gpu: false
+  default_gpu: "L4"
+  fallback_gpu: "Tesla T4"
+  a100_policy: "prohibited_unless_l4_proven_bottleneck"
+  cache_frozen_embeddings_to_disk: true
+  gpu_determinism:
+    dtype: "float32"
+    cudnn_deterministic: true
+    cudnn_benchmark: false
+    allow_tf32: false
+    batch_size_parity_max_abs_diff: 0.0001
+    single_gpu_family_across_primary_grid: true
+
+cu_budget_lock:
+  p1_actual_cu: 0.069445
+  stop_work_cu: 14.0
+  hard_cap_cu: 16.0
+  # Historical P1 lock baseline (14.0 - 0.069445); live remaining_to_stop_work_cu is tracked in runs/cu_ledger.csv & runs/p3_3_summary.json (3.356925 CU at 10.643075 CU).
+  remaining_to_stop_work_cu: 13.930555
+  derived_pass_counts:
+    p3_2_core_fsaverage_extraction: 50
+    p3_3_montage_template_and_diagnostics: 26
+    p3_4_optional_task4_replication: 10
+  planned_active_stages_cu:
+    p3_0_cpu_sharding: 0.0
+    p3_1_subcohort_calibration: 0.6
+    p3_2_core_fsaverage_extraction: 4.6
+    p3_3_montage_template_and_diagnostics: 3.3
+    p3_4_optional_task4_replication: 1.5
+    p3_5_cpu_probing_and_ci: 0.0
+  planned_active_total_cu: 10.0
+  contingency_reserve_cu: 1.5
+  total_p3_ceiling_cu: 11.5
+  projected_cumulative_ceiling_cu: 11.569445
+  stop_work_safety_margin_cu: 2.430555
+  repro_only_emergency_reserve_cu: 2.0
+  p3_1_calibration_requirements:
+    require_l4_1batch_smoke_first: true
+    l4_1batch_smoke_max_cu: 0.1
+    required_outputs:
+      - "measured_cu_per_hour"
+      - "cu_per_4450w_pass_by_K"
+      - "batch_size_16_vs_32_max_abs_diff"
+    rederive_trigger_multiplier: 1.25
+    gpu_selection_rule: "default_L4_unless_measured_T4_cu_per_pass_is_strictly_lower_then_lock_single_gpu_family_for_entire_grid"
+  p3_4_unlock_gate:
+    max_reprojected_post_p3_4_cumulative_cu: 12.0
+    min_remaining_contingency_reserve_cu: 1.5
+    require_task4_cond1_audit_and_sharding: true
+  reduction_priority_order:
+    - rank: 1
+      step_id: "drop_p3_4_optional_task4_replication"
+      passes_saved: 10
+      est_cu_saved: 1.50
+      notes: "Optional auxiliary TASK4 replication; also blocked unless m-3 audit passes."
+    - rank: 2
+      step_id: "drop_standard_1005_post_dropout_car_k"
+      passes_saved: 6
+      est_cu_saved: 0.47
+      notes: "Drop uniform/motor_cortex_keep x K={32,16,8} post_dropout_car_k under standard_1005; retain native_ref template sensitivity."
+    - rank: 3
+      step_id: "reduce_random_seeds_5_to_3"
+      passes_saved: 12
+      est_cu_saved: 0.87
+      notes: "Truncate random seeds [101, 202, 303, 404, 505] to prefix [101, 202, 303] (preserves >=3 seed floor)."
+    - rank: 4
+      step_id: "shrink_pre_dropout_car_64_leak_ablation_to_motor_drop_only"
+      passes_saved: 3
+      est_cu_saved: 0.23
+      notes: "Retain CONF-1 leak ablation on motor_cortex_drop only (drop uniform leak passes)."
+  non_reducible_core:
+    - "64ch_baselines_native_ref_and_post_dropout_car_k (2 passes)"
+    - "primary_deterministic_grid_uniform_keep_drop_x_32_16_8_x_2refs (18 passes)"
+    - "coord_shuffled_3d_negative_control_3_seeds (3 passes)"
